@@ -53,7 +53,6 @@ if __name__ == "__main__":
     run = subprocess.run([sys.executable, "traffic.py", "6"], capture_output=True,
                          text=True, check=True)
     print(run.stdout)
-    import ast
-    last_error = ast.literal_eval(run.stdout.strip().splitlines()[-1].split(" ", 3)[3])["request_id"]
+    last_error = json.loads(run.stdout.strip().splitlines()[-1].split(" ", 3)[3])["request_id"]
     wait(observed)
     print("PaceLab | Ali Yaşar | HTTP 200/400/503, dashboards and Loki request ID verified")

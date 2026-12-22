@@ -13,7 +13,7 @@ for i in range(int(sys.argv[1]) if len(sys.argv) > 1 else 6):
         response = conn.getresponse()
         data = json.loads(response.read())
         conn.close()
-        print(i + 1, path, response.status, data, flush=True)
+        print(i + 1, path, response.status, json.dumps(data), flush=True)
         if response.status != expected or (expected == 200 and data["pace"] !=
                                             ("5:00" if "km=5" in path else "4:30")):
             raise SystemExit("Unexpected response. Check DEMO_MODE=1.")
