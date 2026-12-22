@@ -1,0 +1,43 @@
+name: PaceLab delivery
+run-name: PaceLab · Ali Yaşar · ${{ github.event_name }}
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  delivery:
+    name: PaceLab - Ali Yasar
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ !env.ACT }}
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: ${{ !env.ACT }}
+        with:
+          python-version: "3.12"
+      - name: Build
+        shell: pwsh
+        run: python -m py_compile app.py traffic.py test_app.py verify.py
+      - name: Test
+        shell: pwsh
+        run: python -m unittest -v
+      - name: Package locally with crane
+        if: ${{ env.ACT }}
+        shell: pwsh
+        run: python local_image.py
+      - name: Package with Docker
+        if: ${{ !env.ACT }}
+        run: GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 24)" docker compose build app
+      - name: Deploy and verify on runner
+        if: ${{ !env.ACT }}
+        run: |
+          export GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          trap 'docker compose down -v' EXIT
+          docker compose up -d --no-build
+          python verify.py
+          docker compose ps
+    

@@ -1,0 +1,16 @@
+groups:
+  - name: pacelab
+    rules:
+      - alert: PaceLabDown
+        expr: up{job="pacelab"} == 0
+        for: 20s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus cannot scrape PaceLab"
+      - alert: PaceLabServerErrors
+        expr: sum(increase(pace_requests_total{job="pacelab",status=~"5.."}[1m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "PaceLab returned a server error in the last minute"

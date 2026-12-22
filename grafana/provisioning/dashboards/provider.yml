@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: PaceLab
+    type: file
+    options:
+      path: /var/lib/pacelab
