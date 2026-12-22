@@ -1,0 +1,5 @@
+6 /pace?km=5&seconds=1500 200 {"pace": "5:00", "unit": "min/km", "request_id": "25e434b8b5e7"}
+6 /pace?km=10&seconds=2700 200 {"pace": "4:30", "unit": "min/km", "request_id": "d31c040b9cfa"}
+6 /pace?km=0&seconds=100 400 {"error": "Use km (0.1-200) and integer seconds (1-172800)", "request_id": "c420f00fa428"}
+6 /demo/failure 503 {"error": "Simulated timing service outage", "request_id": "a0c4c4656049"}
+PaceLab | Ali Yaşar | HTTP 200/400/503, dashboards and Loki request ID verified
